@@ -88,7 +88,7 @@ gl_FragColor.a *= uVis;`);
   const root = new THREE.Group(); scene.add(root);
 
   const loader = new GLTFLoader();
-  const load = (name) => new Promise((ok, no) => loader.load(`models/${name}.glb?v=24`, (g) => {
+  const load = (name) => new Promise((ok, no) => loader.load(`models/${name}.glb?v=25`, (g) => {
     let src; g.scene.traverse((o) => { if (o.isMesh && !src) src = o; });
     const geo = src.geometry; geo.center(); geo.computeBoundingSphere();
     const mat = jelly();
