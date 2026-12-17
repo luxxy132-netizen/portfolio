@@ -4,6 +4,17 @@
 
   // 아이콘 (Lucide). 불러오기에 실패해도 글자는 그대로 읽힌다
   if (window.lucide) window.lucide.createIcons({ attrs: { 'aria-hidden': 'true' } });
+  // 저니맵 표정: 선 아이콘의 점 같은 눈을 진한 동그라미로 채운다
+  document.querySelectorAll('.jm-face svg').forEach((svg) => {
+    svg.querySelectorAll('line, path').forEach((el) => {
+      const b = el.getBBox();
+      if (b.width > 0.6 || b.height > 0.6) return;
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', b.x + b.width / 2); c.setAttribute('cy', b.y + b.height / 2);
+      c.setAttribute('r', '1.9'); c.setAttribute('fill', 'currentColor'); c.setAttribute('stroke', 'none');
+      el.replaceWith(c);
+    });
+  });
 
   // 첫 화면은 불러온 뒤 한 번 등장
   requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('is-loading')));
