@@ -18,9 +18,10 @@ function init() {
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: devicePixelRatio < 1.5, powerPreference: 'low-power' });
   } catch (e) { canvas.remove(); return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // 고해상도 화면에서 2배로 그리면 그래픽 부담이 커서 1.5배까지만(고해상도에선 계단 현상이 안 보여 안티앨리어싱도 끈다)
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -101,7 +102,7 @@ gl_FragColor.a *= uVis;`);
   }, undefined, no));
 
   const st = { tx: 0, ty: 0, x: 0, y: 0, vx: 0, vy: 0, cur: null, inside: false };
-  let W = 1, H = 1, viewW = 1, viewH = 1, visible = true, raf = 0;
+  let W = 1, H = 1, viewW = 1, viewH = 1, visible = true, raf = 0, lastInput = 0, lastDraw = 0;
 
   function place() {
     W = cover.clientWidth; H = cover.clientHeight;
@@ -120,7 +121,7 @@ gl_FragColor.a *= uVis;`);
     st.cur = name;
     // 겹치지 않게: 이전 것은 그 자리에서 바로 꺼지고, 새 것은 0에서 튀어 올라 살짝 넘쳤다가 자리 잡는다(쫀득한 뽕)
     for (const k in items) if (k !== name && items[k].pop > 0 && name) { items[k].pop = 0; items[k].popV = 0; }
-    if (name) { cover.dataset.q = name; const it = items[name]; it.pop = 0; it.popV = 0; it.wob = 0; it.wobV = 9; }
+    if (name) { cover.dataset.q = name; const it = items[name]; if (it) { it.pop = 0; it.popV = 0; it.wob = 0; it.wobV = 9; } }
     else delete cover.dataset.q;
   }
 
@@ -167,6 +168,9 @@ gl_FragColor.a *= uVis;`);
   let last = performance.now();
   function frame(now) {
     raf = 0;
+    // 입력이 끊기고 2.5초가 지나면 둥실거림만 남으니 초당 30번으로 줄여 그린다
+    if (now - lastInput > 2500 && now - lastDraw < 32) { if (visible) raf = requestAnimationFrame(frame); return; }
+    lastDraw = now;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const t = now / 1000;
     // 1초쯤 걸려 커서를 따라잡는 감속. 움직인 속도는 젤리 찌그러짐과 기울기에 쓴다
@@ -206,7 +210,7 @@ gl_FragColor.a *= uVis;`);
     renderer.render(scene, camera);
     if (busy && visible) raf = requestAnimationFrame(frame);
   }
-  function kick() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function kick() { lastInput = performance.now(); if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(cover);
   addEventListener('resize', () => { place(); if (followMode()) { stopCycle(); if (!st.inside) rest(); } else startCycle(); kick(); });
