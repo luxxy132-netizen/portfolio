@@ -554,11 +554,11 @@ b, strong { font-weight: 700; }
 
 /* 비누 BM 설계: 막대 두 개 + 병목 → 상품. 다른 비누 쪽처럼 주 데이터는 주황 버터, 나머지는 회색, 빨강은 작은 병목 알약에만 */
 .bm2-charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
-.bm2-charts .panel { padding: 22px 26px 18px; }
-.bm2-charts h3 { font-size: 17px; text-align: center; }
+.bm2-charts .panel { padding: 22px 26px 16px; }
+.bm2-charts h3 { font-size: 17px; }
 .bm2-charts h3 small { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 4px; }
 .bm2 i { font-style: normal; }
-.bm2-bars, .bm2-div { position: relative; height: 210px; margin-top: 12px; display: flex; }
+.bm2-bars, .bm2-div { position: relative; height: 180px; margin-top: 8px; display: flex; font-variant-numeric: tabular-nums; }
 /* 왼쪽: 구역별 비누 수 */
 .bm2-bars { padding-top: 34px; }
 .bm2-bars .bc { flex: 1; position: relative; }
@@ -566,7 +566,7 @@ b, strong { font-weight: 700; }
 .bm2-bars .bc span { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 13.5px; color: var(--ink-2); }
 .bm2 b { font-weight: 600; }
 .bm2-bars .bc i b, .bm2-div i b { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 4px); font-size: 15px; color: var(--muted); white-space: nowrap; }
-.bm2-bars .bc i em { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 26px); font-style: normal; font-size: 12px; font-weight: 700; color: #fff; background: var(--red); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.bm2-bars .bc i em { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 24px); font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--amber-ink); white-space: nowrap; }
 /* 오른쪽: 0 위아래로 갈라지는 막대 (위 최대 +100, 아래 최대 −102) */
 .bm2-div { padding: 28px 0 26px; }
 .bm2-div .dc { flex: 1; display: flex; flex-direction: column; }
@@ -585,22 +585,22 @@ b, strong { font-weight: 700; }
 .js .bm2-charts:not(.in) .bm2-bars i, .js .bm2-charts:not(.in) .bm2-div i { height: 0; }
 .bm2-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
 /* 병목 → 상품 */
-.bm2-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: 28px; }
-.bm2-flow li { display: flex; flex-direction: column; transition: transform 500ms var(--ease-out), opacity 400ms ease-out; }
+.bm2-flow { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; column-gap: var(--gap); row-gap: 0; margin-top: 28px; }
+.bm2-flow li { display: grid; grid-row: span 2; grid-template-rows: subgrid; transition: transform 500ms var(--ease-out), opacity 400ms ease-out; }
 .bm2-flow li:nth-child(2) { transition-delay: 70ms; } .bm2-flow li:nth-child(3) { transition-delay: 140ms; }
 .js .bm2-flow:not(.in) li { opacity: 0; transform: translateY(12px); }
-.bm2-prob { padding: 18px 22px; text-align: center; flex: 1; }
-.bm2-prob .k { display: inline-block; font-size: 12.5px; font-weight: 700; color: #fff; background: var(--red); border-radius: 999px; padding: 1px 10px; }
-.bm2-prob h3 { margin-top: 8px; }
-.bm2-prob p:last-child { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
-.bm2-prod { position: relative; margin-top: 26px; padding: 16px 20px; }
-.bm2-prod::before { content: ""; position: absolute; left: 50%; top: -26px; height: 20px; border-left: 1.5px solid var(--amber-2); }
-.bm2-prod::after { content: ""; position: absolute; left: 50%; top: -9px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: var(--amber-2); }
-.bm2-prod h3 { font-size: 17px; margin-top: 8px; }
-.bm2-prod p { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+.bm2-prob { padding: 20px 22px; }
+.bm2-flow .k { font-size: 13px; font-weight: 600; color: var(--amber-ink); }
+.bm2-prod .k { color: var(--muted); }
+.bm2-prob h3 { margin-top: 4px; font-size: 18px; }
+.bm2-prob p:last-child { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.bm2-prod { position: relative; margin-top: 22px; padding: 18px 22px; }
+.bm2-prod::before { content: ""; position: absolute; left: 30px; top: -23px; height: 22px; border-left: 1.5px solid var(--amber-2); }
+.bm2-prod h3 { font-size: 18px; margin-top: 4px; }
+.bm2-prod p:last-child { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
 .bm2-prod p b { color: var(--amber-ink); font-weight: 700; }
-.bm2-sum { margin-top: 18px; padding: 16px 22px; border-radius: 14px; background: var(--amber-soft); border: 1.5px solid var(--amber); text-align: center; font-size: 16.5px; font-weight: 500; color: var(--amber-ink); }
-.bm2-sum b { font-weight: 800; }
+.bm2-sum { margin-top: 26px; font-size: 18px; font-weight: 500; color: var(--ink); letter-spacing: -.01em; }
+.bm2-sum b { font-weight: 700; color: var(--amber-ink); }
 
 /* CONTACT */
 .closing { background: var(--sky); min-height: 70svh; padding: 120px 0 40px; display: flex; flex-direction: column; }
@@ -690,6 +690,7 @@ b, strong { font-weight: 700; }
   .learn li + li { margin-left: 0; padding-left: 0; }
   .learn li + li::before { display: none; }
   .learn--cols { display: flex; }
+  .bm2-flow li + li { margin-top: var(--gap); }
   .nav__toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
   .steps { display: none; }
   .cover h1 span { white-space: normal; }
