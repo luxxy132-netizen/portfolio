@@ -588,11 +588,11 @@ b, strong { font-weight: 700; }
 .bm2-flow { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; column-gap: var(--gap); row-gap: 0; margin-top: 28px; }
 .bm2-flow li { display: grid; grid-row: span 2; grid-template-rows: subgrid; --d: 0ms; }
 .bm2-flow li:nth-child(2) { --d: 70ms; } .bm2-flow li:nth-child(3) { --d: 150ms; }
-.bm2-prob, .bm2-prod { transition: transform 450ms var(--ease-out), opacity 300ms ease-out, border-color 200ms ease; }
-.bm2-prob { transition-delay: var(--d), var(--d), 0ms; }
-.bm2-prod { transition-delay: calc(var(--d) + 260ms), calc(var(--d) + 260ms), 0ms; }
-.js .bm2-flow:not(.in) .bm2-prob { opacity: 0; transform: translateY(12px); }
-.js .bm2-flow:not(.in) .bm2-prod { opacity: 0; transform: translateY(8px); }
+.bm2-prob, .bm2-prod { transition: transform 200ms var(--ease-out), border-color 200ms ease, box-shadow 200ms ease; }
+.js .bm2-flow:not(.in) .bm2-prob, .js .bm2-flow:not(.in) .bm2-prod { opacity: 0; }
+.js .bm2-flow.in .bm2-prob { animation: bm2-rise 450ms var(--ease-out) var(--d) backwards; }
+.js .bm2-flow.in .bm2-prod { animation: bm2-rise 450ms var(--ease-out) calc(var(--d) + 260ms) backwards; }
+@keyframes bm2-rise { from { opacity: 0; transform: translateY(12px); } }
 .bm2-prob { padding: 20px 22px; }
 .bm2-flow .k { font-size: 13px; font-weight: 600; color: var(--amber-ink); }
 .bm2-prod .k { color: var(--muted); }
@@ -600,7 +600,7 @@ b, strong { font-weight: 700; }
 .bm2-prob p:last-child { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
 .bm2-prod { position: relative; margin-top: 22px; padding: 18px 22px; }
 .bm2-prob { position: relative; }
-.bm2-prob::after { content: ""; position: absolute; left: 30px; top: 100%; height: 22px; border-left: 1.5px solid var(--amber-2); transform-origin: top; transition: transform 220ms var(--ease-out) calc(var(--d) + 160ms); }
+.bm2-prob::after { content: ""; position: absolute; left: 30px; top: 100%; height: 22px; border-left: 1.5px solid var(--amber-2); transform-origin: top; transition: transform 220ms var(--ease-out) calc(var(--d) + 160ms), border-color 200ms ease; }
 .js .bm2-flow:not(.in) .bm2-prob::after { transform: scaleY(0); }
 .bm2-prod h3 { font-size: 18px; margin-top: 4px; }
 .bm2-prod p:last-child { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
@@ -631,7 +631,8 @@ b, strong { font-weight: 700; }
   .index-list a:hover img { transform: scale(1.03); }
   .bm-cards .box:hover img { transform: rotate(-6deg) scale(1.06); }
   .box:hover { border-color: #c9d0d5; }
-  .bm2-prod:hover { border-color: var(--amber-2); }
+  .bm2-flow li:hover .bm2-prod { transform: translateY(-2px); border-color: var(--amber-2); box-shadow: 0 10px 22px -14px rgba(138, 79, 6, .45); }
+  .bm2-flow li:hover .bm2-prob::after { border-color: var(--amber-ink); }
   .jm-face:hover { transform: scale(1.2); }
 }
 
