@@ -102,16 +102,20 @@ gl_FragColor.a *= uVis;`);
   }, undefined, no));
 
   const st = { tx: 0, ty: 0, x: 0, y: 0, vx: 0, vy: 0, cur: null, inside: false };
-  let W = 1, H = 1, viewW = 1, viewH = 1, visible = true, raf = 0, lastInput = 0, lastDraw = 0;
+  let W = 1, H = 1, viewW = 1, viewH = 1, S = 1, visible = true, raf = 0, lastInput = 0, lastDraw = 0;
 
   function place() {
     W = cover.clientWidth; H = cover.clientHeight;
-    renderer.setSize(W, H, false);
-    camera.aspect = W / H; camera.updateProjectionMatrix();
+    camera.aspect = W / H;
     viewH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
     viewW = viewH * camera.aspect;
     // 크기: 넓은 화면은 화면 높이의 26%쯤(최대 250px), 좁은 화면은 화면 폭의 42%쯤
     const px = followMode() ? Math.min(H * 0.26, 250) : Math.min(W * 0.42, H * 0.26);
+    // 캔버스는 표지 전체가 아니라 오브제를 둘러싼 정사각형만큼만 만들고, 오브제를 따라 옮긴다.
+    // 카메라는 표지 전체 화각 그대로 두고 그 일부만 잘라 그려서(setViewOffset) 원근·크기는 전과 같다
+    S = Math.min(Math.ceil(px * 2.4), Math.max(W, H));
+    renderer.setSize(S, S, false);
+    canvas.style.width = canvas.style.height = S + 'px';
     for (const k in items) items[k].size = (px / H) * viewH / (items[k].r * 2) * 1.2;
   }
   const toWorld = (nx, ny) => [nx * viewW / 2, ny * viewH / 2];
@@ -206,6 +210,14 @@ gl_FragColor.a *= uVis;`);
       it.holder.position.set(st.x, st.y + bob + it.hop * 0.06, 0);
       it.holder.rotation.set(it.tiltX + Math.sin(it.spin * 0.6) * 0.12, it.tiltY + Math.sin(it.spin) * 0.4, -st.vx * 0.012);
       if (!reduce) busy = true;
+    }
+    // 오브제 자리(z=0 평면은 화면과 비례)를 표지 픽셀로 바꿔, 그 둘레 S×S 만 잘라 그리고 캔버스를 거기로 옮긴다
+    const cur = st.cur && items[st.cur];
+    if (cur) {
+      const p = cur.holder.position;
+      const ox = Math.round((p.x / viewW + 0.5) * W - S / 2), oy = Math.round((0.5 - p.y / viewH) * H - S / 2);
+      camera.setViewOffset(W, H, ox, oy, S, S);
+      canvas.style.transform = `translate3d(${ox}px, ${oy}px, 0)`;
     }
     renderer.render(scene, camera);
     if (busy && visible) raf = requestAnimationFrame(frame);
