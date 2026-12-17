@@ -677,7 +677,7 @@ main { overflow-x: clip; }
 .jm-emo > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .jm-emo line { stroke: var(--line); stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; }
 .jm-area { fill: color-mix(in oklab, var(--acc) 22%, transparent); transition: opacity 1s .9s; }
-.jm-line { fill: none; stroke: var(--acc-ink); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease) .2s; }
+.jm-line { fill: none; stroke: var(--acc-ink); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; clip-path: inset(-20% 0 -20% 0); transition: clip-path 1.6s var(--ease) .2s; }
 /* 감정 점: 곡선 위 작은 점 + 그 위에 표정 선 아이콘(원 배경 없이) */
 .jm-face { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--acc-ink); box-shadow: 0 0 0 3px #fff; color: var(--acc-ink); transition: transform 180ms var(--ease-out); }
 .jm-face::before { content: ""; position: absolute; inset: -16px; }
@@ -686,7 +686,7 @@ main { overflow-x: clip; }
 .jm-face .ic { position: absolute; left: 50%; top: auto; bottom: calc(100% + 6px); width: 28px; height: 28px; margin-left: -14px; stroke-width: 2; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); }
 .jm-face--low .ic { bottom: auto; top: calc(100% + 6px); }
 
-.js .jm:not(.in) .jm-line { stroke-dashoffset: 1; }
+.js .jm:not(.in) .jm-line { clip-path: inset(-20% 100% -20% 0); }
 .js .jm:not(.in) .jm-area { opacity: 0; }
 .js .jm:not(.in) .jm-face { transform: scale(.6); opacity: 0; }
 .jm-c { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px 14px; font-size: 14px; line-height: 1.5; color: var(--ink-2); border-right: 1px solid var(--line); min-height: 64px; }
