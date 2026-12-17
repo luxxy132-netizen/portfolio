@@ -66,9 +66,11 @@ gl_FragColor.a *= uVis;`);
   const jelly = () => {
     const vis = { value: 0 };
     const front = new THREE.MeshPhysicalMaterial({
-      vertexColors: true, roughness: 0.75, metalness: 0, transparent: true, opacity: 0.8,
+      vertexColors: true, roughness: 0.7, metalness: 0, transparent: false, opacity: 1,
       sheen: 0.6, sheenColor: new THREE.Color('#fff4ea'), sheenRoughness: 0.8,
-      ior: 1.3, specularIntensity: 0.25, depthWrite: false,
+      // 아주 살짝 윤기: 얇은 코팅 한 겹(넓게 번지는 하이라이트)
+      clearcoat: 0.35, clearcoatRoughness: 0.32,
+      ior: 1.3, specularIntensity: 0.3, depthWrite: true,
     });
     const back = new THREE.MeshPhysicalMaterial({
       vertexColors: true, roughness: 0.5, transparent: true, opacity: 0.8, side: THREE.BackSide, depthWrite: false,
@@ -85,7 +87,7 @@ gl_FragColor.a *= uVis;`);
   const root = new THREE.Group(); scene.add(root);
 
   const loader = new GLTFLoader();
-  const load = (name) => new Promise((ok, no) => loader.load(`models/${name}.glb?v=23`, (g) => {
+  const load = (name) => new Promise((ok, no) => loader.load(`models/${name}.glb?v=24`, (g) => {
     let src; g.scene.traverse((o) => { if (o.isMesh && !src) src = o; });
     const geo = src.geometry; geo.center(); geo.computeBoundingSphere();
     const mat = jelly();
@@ -131,7 +133,16 @@ gl_FragColor.a *= uVis;`);
     setCur(ORDER[(ny > 0 ? 0 : 2) + (nx > 0 ? 1 : 0)]);
     kick();
   });
-  cover.addEventListener('pointerleave', () => { if (!followMode()) return; st.inside = false; setCur(null); kick(); });
+  // 넓은 화면에서 커서가 표지 밖에 있을 때: 해가 오른쪽 위 쉬는 자리에 떠 있다(첫 화면이 비지 않게, 동작 줄이기에서도 보이게)
+  const HOME = [0.46, 0.22];
+  function rest() {
+    if (!followMode()) return;
+    st.inside = false;
+    [st.tx, st.ty] = toWorld(...HOME);
+    if (!st.cur) { st.x = st.tx; st.y = st.ty; }
+    setCur('sun'); kick();
+  }
+  cover.addEventListener('pointerleave', rest);
   cover.addEventListener('pointerdown', () => {
     if (!st.cur) return;
     const it = items[st.cur]; it.hopV += 9; it.wobV += 6; it.spinKick = 6; kick();
@@ -198,11 +209,11 @@ gl_FragColor.a *= uVis;`);
   function kick() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(cover);
-  addEventListener('resize', () => { place(); if (followMode()) stopCycle(); else startCycle(); kick(); });
+  addEventListener('resize', () => { place(); if (followMode()) { stopCycle(); if (!st.inside) rest(); } else startCycle(); kick(); });
 
   Promise.all(['sun', 'star', 'moon'].map(load)).then(() => {
     place();
-    if (!followMode()) startCycle();
+    if (followMode()) rest(); else startCycle();
     kick();
   }).catch(() => canvas.remove());
 }
