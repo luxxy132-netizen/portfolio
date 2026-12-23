@@ -212,3 +212,11 @@
 @media (max-width:640px){.o-club{grid-template-columns:1fr}}
 /* 인디게임 레이더: 게임 두 개와 다른 프로젝트라 바탕을 나눈다 */
 .page.radar{background:#f2f3f2;--line:#d5d9da;--muted:var(--ink-2)}.radar .o-ai img{border:0}
+/* 프롤로그: 아래 글씨를 키우고 강조색은 밝은 하늘색 */
+.prologue .label,.prologue .big-say,.prologue .big-say b,.prologue h3,.prologue .plist .ic,.prologue .meter b{color:var(--sky)}
+.prologue .meter i.on::after{background:var(--sky)}
+.prologue .pro-grid{grid-template-columns:5fr 6fr;margin-top:40px}
+.prologue .pro-grid h3{font-size:18px}.prologue .plist li,.prologue .skill li{font-size:18px;padding:9px 0}
+.prologue .plist span{font-size:15px}.prologue .plist .ic{width:20px;height:20px}.prologue .meter b{font-size:17px}
+@media (max-width:1100px){.prologue .pro-grid{grid-template-columns:1fr 1.4fr;gap:40px}.prologue .pro-grid>div+div{padding-left:40px}}
+@media (max-width:900px){.prologue .pro-grid{grid-template-columns:1fr}.prologue .pro-grid>div+div{padding-left:0}}
